@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { PlayButton } from "@/components/PlayButton";
 import { PageHead, Status } from "@/components/PageHead";
 import { useApi, type CompanyMap, type Level } from "@/lib/api";
 
@@ -62,10 +63,7 @@ function LevelRow({ level }: { level: Level }) {
               : `Best score ${level.bestPercent}%${passed ? ", passed" : ""}`}
           </p>
         </div>
-        {/* The game itself is build step 4. */}
-        <button disabled className="min-h-12 rounded-lg bg-line px-5 font-semibold text-soft">
-          Play (coming soon)
-        </button>
+        <PlayButton level={level} />
       </div>
     </li>
   );

@@ -15,9 +15,40 @@ export type Level = {
 
 export type CompanyMap = { company: Company; levels: Level[] };
 
+export type Question = {
+  no: number;
+  topic: string;
+  prompt: string;
+  code: string | null;
+  options: { key: string; text: string }[] | null;
+  answer: string | null;
+  marks: number | null;
+  maxMarks: number;
+  correctAnswer: string | null;
+  feedback: string | null;
+};
+
+export type Attempt = {
+  attemptId: number;
+  companySlug: string;
+  levelName: string;
+  gameType: string;
+  status: "IN_PROGRESS" | "COMPLETED";
+  secondsLeft: number;
+  passPercent: number;
+  percent: number | null;
+  questions: Question[];
+};
+
+export class ApiError extends Error {
+  constructor(message: string, readonly code?: string) {
+    super(message);
+  }
+}
+
 const FAILED = "Can't reach the server. Please try again.";
 
-/** Calls the backend. Throws an Error whose message can be shown to the student. */
+/** Calls the backend. Throws an ApiError whose message can be shown to the student. */
 export async function api<T>(path: string, method = "GET", body?: unknown): Promise<T> {
   let response: Response;
   try {
@@ -27,13 +58,13 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new Error(FAILED);
+    throw new ApiError(FAILED);
   }
   if (response.status === 204) return undefined as T;
   const data = await response.json().catch(() => null);
   if (response.ok && data !== null) return data;
   if (data?.code === "LOGIN_REQUIRED") window.location.replace("/login");
-  throw new Error(data?.message ?? FAILED);
+  throw new ApiError(data?.message ?? FAILED, data?.code);
 }
 
 /** Loads data when a screen opens. */
