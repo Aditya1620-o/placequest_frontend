@@ -1,4 +1,5 @@
 import type { Question } from "@/lib/api";
+import { answerLook } from "@/lib/answerLook";
 
 /** The choices of one question. After it is checked, shows which were right and wrong. */
 export function OptionList({ question, chosen, onChoose }: {
@@ -10,15 +11,7 @@ export function OptionList({ question, chosen, onChoose }: {
   return (
     <ul className="grid gap-3">
       {question.options?.map(({ key, text }) => {
-        const right = checked && key === question.correctAnswer;
-        const wrong = checked && !right && key === question.answer;
-        const look = right
-          ? "border-green-700 bg-green-50"
-          : wrong
-            ? "border-red-700 bg-red-50"
-            : key === chosen
-              ? "border-brand bg-blue-50"
-              : "border-line";
+        const { right, wrong, look } = answerLook(question, key, chosen);
         const row = (
           <>
             <span className="font-semibold">{key}</span>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { OptionList } from "@/components/OptionList";
+import { AnswerArea } from "@/components/AnswerArea";
 import { PageHead, Status } from "@/components/PageHead";
 import { useApi, type Attempt } from "@/lib/api";
 
@@ -49,7 +49,7 @@ export default function ResultPage() {
                 {question.answer === null && ", not answered"}
               </p>
               <p className="mt-1 mb-4 font-medium whitespace-pre-line">{question.prompt}</p>
-              <OptionList question={question} />
+              <AnswerArea gameType={data.gameType} question={question} />
               <p className="mt-4">{question.feedback}</p>
             </li>
           ))}

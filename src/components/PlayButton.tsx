@@ -5,7 +5,7 @@ import { useState } from "react";
 import { api, type Attempt, type Level } from "@/lib/api";
 
 // Add a game here when its screen is built.
-const READY = ["RAPID_FIRE"];
+const READY = ["RAPID_FIRE", "PATTERN_QUEST", "BUG_HUNT", "OUTPUT_GUESS"];
 
 export function PlayButton({ level }: { level: Level }) {
   const router = useRouter();

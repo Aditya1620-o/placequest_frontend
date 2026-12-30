@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { OptionList } from "@/components/OptionList";
+import { AnswerArea } from "@/components/AnswerArea";
 import { Status } from "@/components/PageHead";
 import { api, ApiError, useApi, type Attempt, type Question } from "@/lib/api";
 
@@ -97,7 +97,13 @@ function Game({ attempt }: { attempt: Attempt }) {
 
       <div className="mx-auto max-w-3xl px-5 py-8">
         <h1 className="mb-6 text-lg leading-relaxed font-medium whitespace-pre-line">{question.prompt}</h1>
-        <OptionList question={question} chosen={chosen} onChoose={finishing ? undefined : choose} />
+        <AnswerArea
+          key={question.no}
+          gameType={attempt.gameType}
+          question={question}
+          chosen={chosen}
+          onChoose={finishing ? undefined : choose}
+        />
 
         <div aria-live="polite">
           {checked && (
