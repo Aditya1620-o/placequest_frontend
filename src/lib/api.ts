@@ -40,6 +40,21 @@ export type Attempt = {
   questions: Question[];
 };
 
+export type RecentAttempt = {
+  attemptId: number;
+  companyName: string;
+  levelName: string;
+  status: "IN_PROGRESS" | "COMPLETED";
+  percent: number | null;
+  passPercent: number;
+  startedAt: string;
+};
+
+export type Dashboard = {
+  weakTopics: { topic: string; percent: number }[];
+  recentAttempts: RecentAttempt[];
+};
+
 export class ApiError extends Error {
   constructor(message: string, readonly code?: string) {
     super(message);

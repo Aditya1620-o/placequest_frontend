@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { AnswerArea } from "@/components/AnswerArea";
 import { PageHead, Status } from "@/components/PageHead";
+import { TopicsToRevise } from "@/components/TopicsToRevise";
 import { useApi, type Attempt } from "@/lib/api";
 
 export default function ResultPage() {
@@ -42,6 +43,7 @@ export default function ResultPage() {
         >
           Back to map
         </Link>
+        <TopicsToRevise questions={data.questions} />
         <h2 className="mt-12 font-display text-3xl">Your answers</h2>
         <ol className="mt-5 grid gap-5">
           {data.questions.map((question) => (

@@ -17,7 +17,7 @@ export function LogoutButton() {
   }
 
   return (
-    <button onClick={logout} className="min-h-11 cursor-pointer rounded-xl px-3 font-medium text-soft hover:bg-board hover:text-ink">
+    <button onClick={logout} className="min-h-11 cursor-pointer rounded-xl px-2 sm:px-3 font-medium text-soft hover:bg-board hover:text-ink">
       {failed ? "Try logging out again" : "Log out"}
     </button>
   );
