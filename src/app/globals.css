@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
+/*
+  The app is a board game. Everything is a solid piece lying on a pale green board:
+    card       white card with a visible thickness
+    btn-sun    yellow piece, only for the main action of a screen
+    btn-plain  white piece, for other actions
+  A piece shows its thickness as a darker edge below it, and sinks when pressed.
+*/
 @theme inline {
-  --color-ink: #12183a;
-  --color-soft: #525a80;
-  --color-line: #d5daf0;
-  --color-brand: #2440d8;
-  --color-deep: #172a96;
-  --color-sun: #ffd23f;
+  --color-board: #dcece1;
+  --color-ink: #17253a;
+  --color-soft: #46566a;
+  --color-line: #b3cbbd;
+  --color-road: #fff6da;
+  --color-brand: #2457c5;
+  --color-brand-edge: #163a8a;
+  --color-sun: #ffc629;
+  --color-sun-edge: #c98f00;
+  --color-coral: #cf3526;
+  --color-coral-edge: #94200f;
+  --color-leaf: #1a7a50;
+  --color-leaf-edge: #0f5135;
+  --color-plum: #7a3fa8;
+  --color-plum-edge: #532876;
   --font-sans: var(--font-lexend), system-ui, sans-serif;
+  --font-display: var(--font-lilita), var(--font-lexend), system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light;
 }
 
+html {
+  background: var(--color-board);
+}
+
 body {
-  background: #fff;
   color: var(--color-ink);
 }
 
+@utility card {
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 5px 0 var(--color-line);
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.75rem;
+  border-radius: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--edge);
+  transition: background-color 120ms, transform 80ms, box-shadow 80ms;
+  &:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--edge);
+  }
+  &:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+}
+
+@utility btn-sun {
+  --edge: var(--color-sun-edge);
+  color: var(--color-ink);
+  background-color: var(--color-sun);
+  &:hover {
+    background-color: #ffd257;
+  }
+}
+
+@utility btn-plain {
+  --edge: var(--color-line);
+  color: var(--color-ink);
+  background-color: #fff;
+  border: 2px solid var(--color-line);
+  &:hover:not(:disabled) {
+    background-color: #eef6f0;
+  }
+}
+
+/* The pawn is put down on the level to play next. */
+@utility pawn-drop {
+  animation: pawn-drop 450ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes pawn-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+
 :focus-visible {
-  outline: 3px solid var(--color-sun);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--color-ink);
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

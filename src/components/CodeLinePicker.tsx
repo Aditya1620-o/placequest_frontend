@@ -9,7 +9,7 @@ export function CodeLinePicker({ question, chosen, onChoose }: {
 }) {
   const checked = question.marks !== null;
   return (
-    <ol className="grid gap-1 rounded-lg border border-line bg-slate-50 p-2 font-mono text-sm">
+    <ol className="grid gap-1 rounded-xl border-2 border-line bg-[#f4f9f5] p-2 font-mono text-sm">
       {question.code?.split("\n").map((code, i) => {
         const line = String(i + 1);
         const { right, wrong, look } = answerLook(question, line, chosen);

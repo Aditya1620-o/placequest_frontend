@@ -20,14 +20,16 @@ export function OptionList({ question, chosen, onChoose }: {
             {wrong && <span className="font-semibold text-red-800">Your answer</span>}
           </>
         );
-        const box = `flex min-h-12 w-full items-center gap-3 rounded-lg border-2 px-4 py-2.5 text-left ${look}`;
+        const box = `flex min-h-12 w-full items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-left ${
+          look === "border-line" ? "border-line bg-white" : look
+        }`;
         return (
           <li key={key}>
             {onChoose && !checked ? (
               <button
                 onClick={() => onChoose(key)}
                 disabled={chosen !== undefined}
-                className={`${box} cursor-pointer hover:border-brand disabled:cursor-wait`}
+                className={`${box} cursor-pointer hover:border-brand shadow-[0_4px_0_var(--color-line)] transition-transform active:translate-y-1 active:shadow-none disabled:cursor-wait`}
               >
                 {row}
               </button>

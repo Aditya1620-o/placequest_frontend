@@ -7,14 +7,18 @@ import { api, type Attempt, type Level } from "@/lib/api";
 // Add a game here when its screen is built.
 const READY = ["RAPID_FIRE", "PATTERN_QUEST", "BUG_HUNT", "OUTPUT_GUESS"];
 
-export function PlayButton({ level }: { level: Level }) {
+export function isReady(level: Level) {
+  return READY.includes(level.gameType);
+}
+
+export function PlayButton({ level, main }: { level: Level; main: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  if (!READY.includes(level.gameType)) {
+  if (!isReady(level)) {
     return (
-      <button disabled className="min-h-12 rounded-lg bg-line px-5 font-semibold text-soft">
+      <button disabled className="min-h-12 rounded-xl border-2 border-dashed border-line px-5 text-soft">
         Play (coming soon)
       </button>
     );
@@ -38,11 +42,11 @@ export function PlayButton({ level }: { level: Level }) {
         onClick={play}
         disabled={busy}
         aria-label={`Play ${level.name}`}
-        className="min-h-12 cursor-pointer rounded-lg bg-brand px-7 font-semibold text-white hover:bg-deep disabled:cursor-wait disabled:opacity-60"
+        className={`btn ${main ? "btn-sun" : "btn-plain"}`}
       >
         {busy ? "Starting…" : "Play"}
       </button>
-      <p role="alert" className="mt-2 text-red-700 empty:hidden">{error}</p>
+      <p role="alert" className="mt-3 text-red-700 empty:hidden">{error}</p>
     </div>
   );
 }

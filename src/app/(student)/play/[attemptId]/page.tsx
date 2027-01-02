@@ -73,68 +73,71 @@ function Game({ attempt }: { attempt: Attempt }) {
   }
 
   const time = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}`;
-  const primary =
-    "min-h-12 cursor-pointer rounded-lg bg-brand px-7 font-semibold text-white hover:bg-deep disabled:cursor-wait disabled:opacity-60";
 
   return (
     <>
-      <div className="sticky top-0 bg-sun">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3">
-          <p>
-            <span className="font-semibold">{attempt.levelName}</span>
+      <div className="sticky top-0 z-10 bg-white shadow-[0_4px_0_var(--color-line)]">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 pt-3">
+          <p className="text-soft">
+            <span className="font-semibold text-ink">{attempt.levelName}</span>
             <br />
             Question {index + 1} of {questions.length}
           </p>
-          <p role="timer" aria-label="Time left" className="text-3xl font-semibold tabular-nums">{time}</p>
+          <p role="timer" aria-label="Time left" className={`font-display text-4xl tabular-nums ${secondsLeft <= 10 ? "text-coral" : ""}`}>{time}</p>
         </div>
-        <div className="h-1.5 bg-white/60">
-          <div
-            className="h-full bg-brand"
-            style={{ width: `${(100 * questions.filter((q) => q.marks !== null).length) / questions.length}%` }}
-          />
+        {/* one space for each question */}
+        <div aria-hidden="true" className="mx-auto flex max-w-3xl gap-1.5 px-5 py-3">
+          {questions.map((q, i) => (
+            <span
+              key={q.no}
+              className={`h-3 flex-1 rounded-full ${i === index ? "bg-sun" : q.marks !== null ? "bg-brand" : "bg-board"}`}
+            />
+          ))}
         </div>
       </div>
 
-      <div className="mx-auto max-w-3xl px-5 py-8">
-        <h1 className="mb-6 text-lg leading-relaxed font-medium whitespace-pre-line">{question.prompt}</h1>
-        <AnswerArea
-          key={question.no}
-          gameType={attempt.gameType}
-          question={question}
-          chosen={chosen}
-          onChoose={finishing ? undefined : choose}
-        />
+      <div className="mx-auto max-w-3xl px-3 py-6 sm:px-5 sm:py-10">
+        <div className="card p-5 sm:p-8">
+          <h1 className="mb-6 text-xl leading-relaxed font-medium whitespace-pre-line">{question.prompt}</h1>
+          <AnswerArea
+            key={question.no}
+            gameType={attempt.gameType}
+            question={question}
+            chosen={chosen}
+            onChoose={finishing ? undefined : choose}
+          />
 
-        <div aria-live="polite">
-          {checked && (
-            <p className="mt-6">
-              <strong className="font-semibold">{question.marks ? "Right." : "Not quite."}</strong>{" "}
-              {question.feedback}
-            </p>
-          )}
-        </div>
-        <p role="alert" className="mt-4 text-red-700 empty:hidden">{error}</p>
+          <div aria-live="polite">
+            {checked && (
+              <p className="mt-6 text-lg">
+                <strong className="font-semibold">{question.marks ? "Right." : "Not quite."}</strong>{" "}
+                {question.feedback}
+              </p>
+            )}
+          </div>
+          <p role="alert" className="mt-4 text-red-700 empty:hidden">{error}</p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          {last || secondsLeft === 0 ? (
-            <button onClick={finish} disabled={finishing} className={primary}>See result</button>
-          ) : checked ? (
-            <button
-              onClick={() => setIndex(questions.findIndex((q) => q.marks === null))}
-              className={primary}
-            >
-              Next question
-            </button>
-          ) : null}
-          {!last && (
-            <button
-              onClick={() => window.confirm("End this level? Unanswered questions get 0.") && finish()}
-              disabled={finishing}
-              className="min-h-12 cursor-pointer px-2 font-semibold text-brand underline"
-            >
-              End level
-            </button>
-          )}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            {last || secondsLeft === 0 ? (
+              <button onClick={finish} disabled={finishing} className="btn btn-sun">See result</button>
+            ) : checked ? (
+              <button
+                onClick={() => setIndex(questions.findIndex((q) => q.marks === null))}
+                className="btn btn-sun"
+              >
+                Next question
+              </button>
+            ) : null}
+            {!last && (
+              <button
+                onClick={() => window.confirm("End this level? Unanswered questions get 0.") && finish()}
+                disabled={finishing}
+                className="min-h-12 cursor-pointer px-2 text-soft underline hover:text-ink"
+              >
+                End level
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </>

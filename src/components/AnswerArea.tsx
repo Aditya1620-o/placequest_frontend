@@ -19,7 +19,7 @@ export function AnswerArea({ gameType, ...answer }: {
         <pre
           tabIndex={0}
           aria-label="Code"
-          className="mb-6 overflow-x-auto rounded-lg border border-line bg-slate-50 p-4 font-mono text-sm leading-relaxed"
+          className="mb-6 overflow-x-auto rounded-xl border-2 border-line bg-[#f4f9f5] p-4 font-mono text-sm leading-relaxed"
         >
           {code}
         </pre>

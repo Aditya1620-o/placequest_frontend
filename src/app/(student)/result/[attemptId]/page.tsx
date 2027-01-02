@@ -27,8 +27,10 @@ export default function ResultPage() {
   return (
     <>
       <PageHead title={data.levelName}>
-        <p className="text-6xl font-semibold">{data.percent === null ? "Not scored" : `${data.percent}%`}</p>
-        <p className="mt-3 text-lg">
+        <p className={`font-display leading-none ${passed ? "text-leaf" : "text-ink"} ${
+          data.percent === null ? "text-5xl" : "text-8xl tabular-nums md:text-9xl"
+        }`}>{data.percent === null ? "Not scored" : `${data.percent}%`}</p>
+        <p className="mt-3 text-xl">
           {passed ? "Passed." : `Not passed yet. You need ${data.passPercent}%.`} {right} of{" "}
           {data.questions.length} right.
         </p>
@@ -36,19 +38,19 @@ export default function ResultPage() {
       <div className="mx-auto max-w-5xl px-5 py-8">
         <Link
           href={`/companies/${data.companySlug}`}
-          className="inline-flex min-h-12 items-center rounded-lg bg-brand px-6 font-semibold text-white hover:bg-deep"
+          className="btn btn-sun"
         >
           Back to map
         </Link>
-        <h2 className="mt-10 text-2xl font-semibold">Your answers</h2>
-        <ol className="divide-y divide-line">
+        <h2 className="mt-12 font-display text-3xl">Your answers</h2>
+        <ol className="mt-5 grid gap-5">
           {data.questions.map((question) => (
-            <li key={question.no} className="py-7">
+            <li key={question.no} className="card p-5 sm:p-8">
               <p className="text-soft">
                 Question {question.no}, {question.topic}
                 {question.answer === null && ", not answered"}
               </p>
-              <p className="mt-1 mb-4 font-medium whitespace-pre-line">{question.prompt}</p>
+              <p className="mt-1 mb-4 text-lg font-medium whitespace-pre-line">{question.prompt}</p>
               <AnswerArea gameType={data.gameType} question={question} />
               <p className="mt-4">{question.feedback}</p>
             </li>
